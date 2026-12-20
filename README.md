@@ -1,57 +1,144 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:38BDF8,50:14B8A6,100:FB923C&height=230&section=header&text=TRIP%20PLANNER&fontSize=55&fontColor=ffffff&fontAlignY=40&desc=Discover%20Places%20%7C%20Plan%20Journeys%20%7C%20Create%20Memories&descAlignY=62&descSize=15" width="100%" />
+
 # ✈️ AI-Powered Smart Trip Planner
 
-An intelligent travel planning platform designed to make trip planning easier, smarter, and more convenient. Discover destinations, explore activities, organize itineraries, check weather information, and manage your travel plans in one place.
+### Your journey starts here. Explore the world smarter!
+
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Travel-Smart%20Planning-14B8A6?style=flat-square" />
+  <img src="https://img.shields.io/badge/AI-Powered-38BDF8?style=flat-square" />
+  <img src="https://img.shields.io/badge/Platform-Web-FB923C?style=flat-square" />
+</p>
+
+[Explore Repository](https://github.com/Abin-Manoj5/trip-planner) · [Developer Portfolio](https://abinmanoj.in)
+
+</div>
+
+---
 
 ## 🌍 About the Project
 
-AI-Powered Smart Trip Planner is a web application that helps users plan and organize their trips with the assistance of AI-powered features.
+**AI-Powered Smart Trip Planner** is a web-based travel planning platform designed to make exploring destinations and organizing journeys easier.
 
-The platform brings together travel planning, destination discovery, activity exploration, weather information, maps, and itinerary management to provide a convenient travel planning experience.
+It brings together destination discovery, AI travel assistance, itinerary organization, activity exploration, weather information and interactive maps in one platform.
+
+Whether planning a weekend getaway or a longer adventure, the platform aims to make travel planning more convenient and enjoyable.
+
+---
 
 ## ✨ Features
 
-- 🤖 **AI Travel Assistant** – Get assistance with travel-related queries and planning.
-- 🗺️ **Interactive Maps** – Explore destinations and locations.
-- 📅 **Trip Planning** – Organize and manage travel plans.
-- 🧭 **Itinerary Management** – Create and view travel itineraries.
-- 🎯 **Activity Discovery** – Explore activities and experiences.
-- 🌤️ **Weather Information** – Check weather details for destinations.
-- 💾 **Saved Trips** – Save and access your travel plans.
-- 🔐 **User Authentication** – User account and authentication functionality.
+<table>
+<tr>
+<td align="center" width="50%">
 
-## 🛠️ Technologies Used
+### 🤖 AI Travel Assistant
 
-- HTML5
-- CSS3
-- JavaScript
-- Firebase
-- AI API Integration
-- External APIs and Services
+Get assistance with travel-related questions and trip planning.
 
-## 📁 Project Structure
+</td>
+<td align="center" width="50%">
+
+### 🗺️ Interactive Maps
+
+Explore destinations and discover locations.
+
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+
+### 📅 Trip Planner
+
+Organize destinations and travel plans.
+
+</td>
+<td align="center" width="50%">
+
+### 🧭 Itinerary Management
+
+Create and manage your travel itinerary.
+
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+
+### 🌤️ Weather Information
+
+Explore weather details for destinations.
+
+</td>
+<td align="center" width="50%">
+
+### 💾 Saved Trips
+
+Keep your travel plans organized.
+
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+
+### 🎯 Activity Discovery
+
+Discover activities and experiences.
+
+</td>
+<td align="center" width="50%">
+
+### 🔐 Authentication
+
+User account and authentication functionality.
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🛠️ Technology Stack
+
+<div align="center">
+
+| Technology | Usage |
+|:---:|:---|
+| 🌐 HTML5 | Webpage structure |
+| 🎨 CSS3 | Styling and responsive design |
+| ⚡ JavaScript | Interactive functionality |
+| 🔥 Firebase | Authentication and backend services |
+| 🤖 AI API | AI-powered travel assistance |
+| 🔗 External APIs | Travel-related services and information |
+
+</div>
+
+---
+
+## 📸 Project Preview
+
+Screenshots of the application will be added here.
+
+<!-- Add your actual project screenshots here when available. -->
+
+---
+
+## 📂 Project Structure
 
 ```text
 trip-planner/
 │
 ├── css/
-│   ├── global.css
-│   ├── landing.css
-│   ├── activities.css
-│   ├── itinerary.css
-│   ├── map.css
-│   ├── ai-chat.css
-│   ├── auth.css
-│   └── mobile.css
-│
 ├── images/
-│
 ├── js/
-│   ├── firebase-init.js
-│   ├── auth.js
-│   ├── config.js
-│   ├── utils.js
-│   ├── ai-chat.js
-│   └── ...
 │
 ├── index.html
 ├── planner.html
@@ -59,54 +146,91 @@ trip-planner/
 ├── itinerary.html
 ├── map.html
 ├── weather.html
-└── saved.html
+├── saved.html
+│
+└── README.md
 ```
+
+---
 
 ## 🚀 Getting Started
 
 Follow these steps to run the project locally.
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Abin-Manoj5/trip-planner.git
 ```
 
-### 2. Open the Project
+### 2. Navigate to the project
 
 ```bash
 cd trip-planner
 ```
 
-### 3. Run the Application
+### 3. Open in Visual Studio Code
 
-Open `index.html` in your browser or use the Live Server extension in Visual Studio Code.
+```bash
+code .
+```
 
-### 4. Configure API Services
+### 4. Run the application
 
-Configure the required Firebase settings and API credentials before using features that depend on external services.
+Open `index.html` using the Live Server extension in Visual Studio Code.
 
-**Important:** Never expose private API keys, passwords, or secret credentials in a public GitHub repository.
+### 5. Configure API services
+
+Configure the required Firebase settings and external API credentials before using features that depend on them.
+
+> ⚠️ Never upload private API keys, passwords or secret credentials to a public repository.
+
+---
 
 ## 🎯 Project Goals
 
 - Make travel planning easier and more accessible.
-- Provide a centralized platform for organizing trips.
-- Integrate AI assistance into travel planning.
-- Improve the travel discovery and planning experience.
-
-## 👨‍💻 Developer
-
-**Abin Manoj**
-
-- GitHub: [@Abin-Manoj5](https://github.com/Abin-Manoj5)
-- Portfolio: [abinmanoj.in](https://abinmanoj.in)
-- LinkedIn: [Abin Manoj](https://linkedin.com/in/abin-manoj-1170b233a/)
-
-## 📄 License
-
-This project is available for educational and portfolio purposes.
+- Simplify destination discovery.
+- Integrate AI into travel planning.
+- Organize travel information in one place.
+- Provide a convenient travel planning experience.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+## 👨‍💻 Developer
+
+<div align="center">
+
+<img src="https://github.com/Abin-Manoj5.png" width="110" alt="Abin Manoj GitHub profile" />
+
+### Abin Manoj
+
+**BCA Graduate | Python Full Stack Developer**
+
+Passionate about web development, programming and building innovative digital experiences.
+
+<p>
+<a href="https://github.com/Abin-Manoj5">
+<img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github" />
+</a>
+<a href="https://abinmanoj.in">
+<img src="https://img.shields.io/badge/Portfolio-Visit-14B8A6?style=for-the-badge&logo=googlechrome&logoColor=white" />
+</a>
+<a href="https://linkedin.com/in/abin-manoj-1170b233a/">
+<img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin" />
+</a>
+</p>
+
+</div>
+
+---
+
+<div align="center">
+
+### 🌎 Explore More. Travel Further. Create Memories.
+
+⭐ If you like this project, consider giving it a star!
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FB923C,50:14B8A6,100:38BDF8&height=120&section=footer" width="100%" />
+
+</div>
