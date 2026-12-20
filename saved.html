@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Saved Trips - Trip Planner</title>
+    <meta name="description" content="View, search, sort, and manage your saved AI-generated travel itineraries.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="css/saved.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+    <nav class="navbar-ta saved-nav">
+        <a href="index.html" class="logo-ta" aria-label="Trip Planner home">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta">Weather</a>
+            <a href="saved.html" class="nav-link-ta active">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7"/>
+                    <path d="M17 2v4"/>
+                    <path d="M19 4h-4"/>
+                    <path d="M20 8v3"/>
+                    <path d="M21.5 9.5h-3"/>
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img class="nav-user-avatar" src="" alt="" style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="saved-page">
+        <section class="saved-hero">
+            <div class="container saved-hero-inner">
+                <div class="saved-hero-copy">
+                    <span class="saved-kicker">Trip library</span>
+                    <h1>My Saved Trips</h1>
+                    <p>Find every saved itinerary, compare budgets, reopen day plans, and jump straight into maps or weather.</p>
+                    <div class="saved-hero-actions">
+                        <a href="planner.html" class="btn btn-primary">Plan new trip</a>
+                    </div>
+                </div>
+                <div class="saved-hero-panel" aria-label="Saved trips overview">
+                    <div class="hero-stat">
+                        <span id="heroTripCount">0</span>
+                        <small>Trips saved</small>
+                    </div>
+                    <div class="hero-stat">
+                        <span id="heroDayCount">0</span>
+                        <small>Total days</small>
+                    </div>
+                    <div class="hero-stat wide">
+                        <span id="heroBudgetTotal">Rs 0</span>
+                        <small>Estimated spend</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="saved-dashboard">
+            <div class="container">
+                <div class="saved-controls" aria-label="Saved trips controls">
+                    <div class="saved-search">
+                        <span aria-hidden="true">Search</span>
+                        <input type="search" id="tripSearch" placeholder="Destination, note, activity, budget..." autocomplete="off">
+                    </div>
+                    <div class="saved-control-row">
+                        <select id="budgetFilter" class="saved-select" aria-label="Filter by budget">
+                            <option value="all">All budgets</option>
+                            <option value="budget">Budget</option>
+                            <option value="moderate">Moderate</option>
+                            <option value="luxury">Luxury</option>
+                        </select>
+                        <select id="sortTrips" class="saved-select" aria-label="Sort saved trips">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="destination">Destination A-Z</option>
+                            <option value="days-desc">Most days</option>
+                            <option value="cost-desc">Highest cost</option>
+                        </select>
+                        <div class="view-toggle" aria-label="Change layout">
+                            <button type="button" class="active" data-view="grid" aria-label="Grid view">Grid</button>
+                            <button type="button" data-view="list" aria-label="List view">List</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="savedContent" class="saved-content" aria-live="polite">
+                    <div class="saved-loading">
+                        <div class="spinner"></div>
+                        <p>Loading your trips...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="del-modal-backdrop" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="del-modal">
+            <div class="del-modal-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                </svg>
+            </div>
+            <h3 class="del-modal-title" id="deleteModalTitle">Delete trip?</h3>
+            <p class="del-modal-body">This trip will be permanently removed from your saved trips. You can always plan it again.</p>
+            <div class="del-modal-actions">
+                <button class="del-btn del-btn-cancel" id="deleteCancelBtn">Keep it</button>
+                <button class="del-btn del-btn-confirm" id="deleteConfirmBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="margin-top: -2px;">
+                        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                    </svg>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="del-modal-backdrop" id="clearAllModal" role="dialog" aria-modal="true" aria-labelledby="clearAllModalTitle">
+        <div class="del-modal">
+            <div class="del-modal-icon del-modal-icon-warn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+            </div>
+            <h3 class="del-modal-title" id="clearAllModalTitle">Clear all trips?</h3>
+            <p class="del-modal-body">All your saved trips will be permanently deleted. This cannot be undone.</p>
+            <div class="del-modal-actions">
+                <button class="del-btn del-btn-cancel" id="clearAllCancelBtn">Cancel</button>
+                <button class="del-btn del-btn-confirm" id="clearAllConfirmBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="margin-top: -2px;">
+                        <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                    </svg>
+                    Delete all
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-ta saved-footer">
+        <div class="copyright">
+            &copy; 2026 Trip Planner. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/image-service.js"></script>
+    <script src="js/saved-trips.js"></script>
+</body>
+</html>

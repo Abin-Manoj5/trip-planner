@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Planner</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <nav class="navbar-ta">
+        <a href="index.html" class="logo-ta">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta">Weather</a>
+            <a href="saved.html" class="nav-link-ta">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7" />
+                    <path d="M17 2v4" />
+                    <path d="M19 4h-4" />
+                    <path d="M20 8v3" />
+                    <path d="M21.5 9.5h-3" />
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img
+                    class="nav-user-avatar" src="" alt=""
+                    style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span
+                    class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero-ta">
+            <img src="images/lets.png" alt="Where to?" class="hero-title-img">
+
+            <div class="search-tabs">
+                <button class="tab active">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                    Search place
+                </button>
+                <button class="tab">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    Explore activities
+                </button>
+                <button class="tab">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+                        <path d="M7 2v20" />
+                        <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />
+                    </svg>
+                    Restaurants
+                </button>
+            </div>
+
+            <div class="search-bar-container home-autocomplete-wrapper"
+                style="position:relative; flex-direction: column; padding: 0; border-radius: 32px; overflow: visible;">
+                <div style="display:flex; align-items:center; width:100%; padding: 8px 8px 8px 24px;">
+                    <div class="search-input-wrapper" style="flex:1;">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input id="homeSearchInput" type="text" placeholder="Where do you want to go?"
+                            autocomplete="off">
+                    </div>
+                    <button class="btn-search" id="homeSearchBtn">Search</button>
+                </div>
+                <div id="homeSearchResults" class="home-search-results"></div>
+            </div>
+        </section>
+
+        <section class="section-ta">
+            <div class="section-header-ta">
+                <h2>Tell us where you want to go</h2>
+                <p>We’ll create a smart travel plan just for you</p>
+            </div>
+            <div class="grid-4">
+                <a href="planner.html?dest=Goa" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1580741186862-c5d0bf2aff33?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Z29hfGVufDB8fDB8fHww"
+                        alt="Goa">
+                    <h3>Goa</h3>
+                </a>
+                <a href="planner.html?dest=Manali" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1594102552386-793e5a27ad10?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fG1hbmFsaXxlbnwwfHwwfHx8MA%3D%3D"
+                        alt="Manali">
+                    <h3>Manali</h3>
+                </a>
+                <a href="planner.html?dest=Kochi" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1695692929091-cdafc96ec082?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGtvY2hpfGVufDB8fDB8fHww"
+                        alt="Kochi">
+                    <h3>Kochi</h3>
+                </a>
+                <a href="planner.html?dest=Bengaluru" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1698332137428-3c4296198e8f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8YmVuZ2FsdXJ1fGVufDB8fDB8fHww"
+                        alt="Bengaluru">
+                    <h3>Bengaluru</h3>
+                </a>
+            </div>
+        </section>
+
+        <section class="section-ta">
+            <div class="section-header-ta">
+                <h2>Experience more, do more</h2>
+                <p>Uncover unforgettable experiences, wherever you go</p>
+            </div>
+            <div class="grid-4">
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1691075221845-687ff5614e66?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8a2F0aGFrYWxpfGVufDB8fDB8fHww"
+                        alt="Kathakali">
+                    <h3>Kathakali</h3>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2N1YmElMjBEaXZpbmd8ZW58MHx8MHx8fDA%3D"
+                        alt="Scuba Diving">
+                    <h3>Scuba Diving</h3>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1695878868496-fcbd6ef47f57?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8RGVzZXJ0JTIwU2FmYXJpfGVufDB8fDB8fHww"
+                        alt="Desert Safari">
+                    <h3>Desert Safari</h3>
+                </a>
+                <a href="#" class="category-card">
+                    <img src="https://images.unsplash.com/photo-1719949122509-74d0a1d08b44?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8UGFyYWdsaWRpbmd8ZW58MHx8MHx8fDA%3D"
+                        alt="Paragliding">
+                    <h3>Paragliding</h3>
+                </a>
+                
+            </div>
+        </section>
+
+        <section class="cta-section-ta">
+            <h2>Ready to plan your dream trip?</h2>
+            <p>Let our AI do the heavy lifting. Create a personalized itinerary in seconds.</p>
+            <a href="planner.html" class="btn-cta">Start Planning Now</a>
+        </section>
+    </main>
+
+    <footer class="footer-ta" style="padding: 24px; text-align: center; border-top: 1px solid rgba(0, 44, 34, 0.1);">
+        <div class="copyright" style="font-size: 14px; color: #777;">
+            &copy; 2026 Trip Planner. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/geocoding.js"></script>
+    <script>
+
+        const ALL_ACTIVITIES = [
+            { icon: '🏊', label: 'Swimming', key: 'swimming' },
+            { icon: '🏖️', label: 'Beach', key: 'beach' },
+            { icon: '🧗', label: 'Climbing', key: 'climbing' },
+            { icon: '🏕️', label: 'Camping', key: 'camping' },
+            { icon: '🚵', label: 'Cycling', key: 'cycling' },
+            { icon: '🥾', label: 'Hiking', key: 'hiking' },
+            { icon: '🪂', label: 'Paragliding', key: 'paragliding' },
+            { icon: '🧘', label: 'Yoga', key: 'yoga' },
+            { icon: '💪', label: 'Gym', key: 'gym' },
+            { icon: '⚽', label: 'Football', key: 'football' },
+            { icon: '🏏', label: 'Cricket', key: 'cricket' },
+            { icon: '🎾', label: 'Tennis', key: 'tennis' },
+            { icon: '🏸', label: 'Badminton', key: 'badminton' },
+            { icon: '🏄', label: 'Surfing', key: 'surfing' },
+            { icon: '🤿', label: 'Diving', key: 'diving' },
+            { icon: '🛶', label: 'Kayaking', key: 'kayaking' },
+            { icon: '🌊', label: 'Rafting', key: 'rafting' },
+            { icon: '🏌️', label: 'Golf', key: 'golf' },
+            { icon: '🎡', label: 'Amusement', key: 'amusement' },
+            { icon: '🎭', label: 'Theatre', key: 'theatre' },
+            { icon: '🏛️', label: 'Museum', key: 'museum' },
+            { icon: '🌿', label: 'Park', key: 'park' },
+            { icon: '🦁', label: 'Zoo', key: 'zoo' },
+            { icon: '💆', label: 'Spa', key: 'spa' },
+            { icon: '🍽️', label: 'Restaurant', key: 'restaurant' },
+            { icon: '☕', label: 'Cafe', key: 'cafe' },
+            { icon: '🎬', label: 'Cinema', key: 'cinema' },
+            { icon: '🌙', label: 'Nightclub', key: 'nightclub' },
+            { icon: '🎢', label: 'Waterpark', key: 'waterpark' },
+            { icon: '🏔️', label: 'Trekking', key: 'trekking' },
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.search-tabs .tab');
+            const searchInput = document.getElementById('homeSearchInput');
+            const resultsBox = document.getElementById('homeSearchResults');
+            let activeTab = 'Search place';
+
+            const placeholders = {
+                'Search place': 'Where do you want to go?',
+                'Explore activities': 'Try: swimming, hiking, yoga\u2026',
+                'Restaurants': 'Search for restaurants near you\u2026'
+            };
+
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    activeTab = tab.textContent.trim();
+                    searchInput.placeholder = placeholders[activeTab] || 'Search\u2026';
+                    searchInput.value = '';
+                    resultsBox.classList.remove('open');
+                    resultsBox.innerHTML = '';
+                    if (activeTab === 'Restaurants') {
+                        window.location.href = 'activities.html?activity=restaurant';
+                    }
+
+                    if (activeTab === 'Explore activities') {
+                        showActivitySuggestions('');
+                        searchInput.focus();
+                    }
+                });
+            });
+
+
+            function filterActivities(query) {
+                if (!query) return ALL_ACTIVITIES.slice(0, 8);
+                const q = query.toLowerCase();
+                return ALL_ACTIVITIES.filter(a =>
+                    a.label.toLowerCase().includes(q) || a.key.includes(q)
+                ).slice(0, 8);
+            }
+
+            function showActivitySuggestions(query) {
+                const matches = filterActivities(query);
+                if (matches.length === 0) { resultsBox.classList.remove('open'); return; }
+                resultsBox.innerHTML = matches.map(a => `
+                    <div class="hsr-item" data-key="${a.key}">
+                        <span class="hsr-icon">${a.icon}</span>
+                        <span class="hsr-text">
+                            <span class="hsr-name">${a.label}</span>
+                            <span class="hsr-sub">Find nearby ${a.label.toLowerCase()} spots</span>
+                        </span>
+                        <span class="hsr-arrow">\u2192</span>
+                    </div>
+                `).join('');
+                resultsBox.classList.add('open');
+                resultsBox.querySelectorAll('.hsr-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        window.location.href = 'activities.html?activity=' + item.dataset.key;
+                    });
+                });
+            }
+
+
+            const doGeoSearch = Utils.debounce(async (query) => {
+                if (query.length < 2) { resultsBox.classList.remove('open'); return; }
+                const places = await GeocodingService.search(query);
+                if (!places || places.length === 0) { resultsBox.classList.remove('open'); return; }
+                resultsBox.innerHTML = places.map((p, i) => `
+                    <div class="hsr-item" data-index="${i}">
+                        <span class="hsr-icon">\uD83D\uDCCD</span>
+                        <span class="hsr-text">
+                            <span class="hsr-name">${Utils.escapeHtml(p.shortName)}</span>
+                            <span class="hsr-sub">${Utils.escapeHtml(p.country)}${p.state ? ', ' + Utils.escapeHtml(p.state) : ''}</span>
+                        </span>
+                        <span class="hsr-arrow">\u2192</span>
+                    </div>
+                `).join('');
+                resultsBox.classList.add('open');
+                resultsBox.querySelectorAll('.hsr-item').forEach((item, i) => {
+                    item.addEventListener('click', () => {
+                        const place = places[i];
+                        const params = new URLSearchParams({ dest: place.shortName, country: place.country, lat: place.lat, lon: place.lon });
+                        window.location.href = 'planner.html?' + params.toString();
+                    });
+                });
+            }, 220);
+
+
+            searchInput.addEventListener('input', (e) => {
+                const q = e.target.value.trim();
+                if (activeTab === 'Explore activities') showActivitySuggestions(q);
+                else doGeoSearch(q);
+            });
+
+            searchInput.addEventListener('focus', () => {
+                if (activeTab === 'Explore activities' && !searchInput.value.trim()) showActivitySuggestions('');
+            });
+
+
+            document.getElementById('homeSearchBtn').addEventListener('click', () => {
+                const q = searchInput.value.trim();
+                if (activeTab === 'Explore activities') {
+                    if (q) window.location.href = 'activities.html?activity=' + encodeURIComponent(q.toLowerCase());
+                    else { const f = resultsBox.querySelector('.hsr-item'); if (f) f.click(); }
+                } else {
+                    const f = resultsBox.querySelector('.hsr-item');
+                    if (f) f.click(); else doGeoSearch(q);
+                }
+            });
+
+
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const q = searchInput.value.trim();
+                    if (activeTab === 'Explore activities') {
+                        const f = resultsBox.querySelector('.hsr-item.hsr-active') || resultsBox.querySelector('.hsr-item');
+                        if (f) f.click();
+                        else if (q) window.location.href = 'activities.html?activity=' + encodeURIComponent(q.toLowerCase());
+                    } else {
+                        const f = resultsBox.querySelector('.hsr-item'); if (f) f.click(); else doGeoSearch(q);
+                    }
+                }
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const items = [...resultsBox.querySelectorAll('.hsr-item')];
+                    const cur = resultsBox.querySelector('.hsr-item.hsr-active');
+                    const idx = cur ? items.indexOf(cur) : -1;
+                    items.forEach(i => i.classList.remove('hsr-active'));
+                    const next = e.key === 'ArrowDown' ? items[Math.min(idx + 1, items.length - 1)] : items[Math.max(idx - 1, 0)];
+                    if (next) { next.classList.add('hsr-active'); searchInput.value = next.querySelector('.hsr-name').textContent; }
+                }
+                if (e.key === 'Escape') resultsBox.classList.remove('open');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.home-autocomplete-wrapper')) resultsBox.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+
+</html>

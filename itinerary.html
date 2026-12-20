@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Planner</title>
+    <meta name="description" content="View your AI-generated travel itinerary with day-by-day activities, maps, and budget breakdown.">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="css/itinerary.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+    <nav class="navbar-ta">
+        <a href="index.html" class="logo-ta">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta">Weather</a>
+            <a href="saved.html" class="nav-link-ta">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7"/>
+                    <path d="M17 2v4"/>
+                    <path d="M19 4h-4"/>
+                    <path d="M20 8v3"/>
+                    <path d="M21.5 9.5h-3"/>
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img class="nav-user-avatar" src="" alt="" style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <div class="container" id="itineraryContent">
+        </div>
+    </div>
+
+    <footer class="footer-ta" style="padding: 24px; text-align: center; border-top: 1px solid rgba(0, 44, 34, 0.1); margin: 0;">
+        <div class="copyright" style="font-size: 14px; color: #777;">
+            &copy; 2026 Trip Planner. All rights reserved.
+        </div>
+    </footer>
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/weather-service.js"></script>
+    <script defer src="js/image-service.js"></script>
+    <script defer src="js/trip-enrichment.js"></script>
+    <script defer src="js/itinerary.js"></script>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="js/map-service.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script defer src="js/firebase-init.js"></script>
+    <script defer src="js/auth.js"></script>
+    <script defer src="js/ai-chat.js"></script>
+</body>
+</html>

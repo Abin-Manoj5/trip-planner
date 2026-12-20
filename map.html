@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map View - Trip Planner</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <nav class="navbar-ta">
+        <a href="index.html" class="logo-ta">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta">Weather</a>
+            <a href="saved.html" class="nav-link-ta">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7" />
+                    <path d="M17 2v4" />
+                    <path d="M19 4h-4" />
+                    <path d="M20 8v3" />
+                    <path d="M21.5 9.5h-3" />
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img
+                    class="nav-user-avatar" src="" alt=""
+                    style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span
+                    class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="map-page">
+        <div class="map-toolbar" id="mapToolbar">
+            <div class="map-toolbar-left">
+                <a href="itinerary.html" class="map-icon-btn map-back-btn">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5"></path>
+                        <path d="m12 19-7-7 7-7"></path>
+                    </svg>
+                    <span>Back</span>
+                </a>
+                <div class="map-toolbar-title">
+                    <span>Map view</span>
+                    <strong id="mapTripTitle">Itinerary route</strong>
+                    <small id="mapTripMeta">Places and day routes</small>
+                </div>
+            </div>
+            <div class="map-toolbar-actions">
+                <button id="toggleSidebarBtn" class="map-icon-btn" type="button" aria-expanded="true"
+                    aria-controls="mapSidebar">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="6" x2="20" y2="6"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="18" x2="20" y2="18"></line>
+                    </svg>
+                    <span>Places</span>
+                </button>
+                <button id="myLocationBtn" class="map-icon-btn map-location-btn" type="button">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11Z"></path>
+                        <circle cx="12" cy="10" r="2.5"></circle>
+                    </svg>
+                    <span class="map-btn-label">My Location</span>
+                </button>
+            </div>
+            <div class="map-filter-group" id="dayFilterGroup" aria-label="Filter map by day">
+                <span class="map-filter-label">Filter</span>
+            </div>
+        </div>
+        <div class="map-content">
+            <aside class="map-sidebar" id="mapSidebar">
+                <div class="map-sidebar-inner">
+                    <div class="map-sidebar-head">
+                        <div>
+                            <span>Route stops</span>
+                            <h3>Itinerary places</h3>
+                        </div>
+                        <strong id="sidebarCount">0 places</strong>
+                    </div>
+                    <div id="sidebarPlaces">
+                    </div>
+                </div>
+            </aside>
+            <div class="map-container">
+                <div id="fullMap"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="directions-panel" id="directionsPanel">
+        <div class="directions-header">
+            <h3>Route directions</h3>
+            <button class="directions-close" type="button" aria-label="Close directions"
+                onclick="document.getElementById('directionsPanel').classList.remove('open')">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="directionsContent"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/map-service.js"></script>
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.toggle('open');
+            });
+        }
+
+        const data = sessionStorage.getItem('currentItinerary');
+        if (!data) {
+            document.querySelector('.map-content').innerHTML = `
+                <div class="map-empty-state">
+                    <div class="map-empty-icon">
+                        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                            <line x1="9" y1="3" x2="9" y2="18"></line>
+                            <line x1="15" y1="6" x2="15" y2="21"></line>
+                        </svg>
+                    </div>
+                    <h2>No trip data</h2>
+                    <p>Create a trip first, then your mapped route will appear here.</p>
+                    <a href="planner.html" class="map-empty-btn">Plan a trip</a>
+                </div>`;
+        } else {
+            const it = JSON.parse(data);
+            const titleEl = document.getElementById('mapTripTitle');
+            const metaEl = document.getElementById('mapTripMeta');
+            const sidebarCount = document.getElementById('sidebarCount');
+            const dayCount = Array.isArray(it.days) ? it.days.length : 0;
+
+            if (titleEl) titleEl.textContent = it.destination ? `${it.destination} route` : 'Itinerary route';
+            if (metaEl) metaEl.textContent = `${dayCount} ${dayCount === 1 ? 'day' : 'days'} mapped`;
+
+            const isValidCoordinate = (lat, lon) => {
+                const nLat = Number(lat);
+                const nLon = Number(lon);
+                return Number.isFinite(nLat) && Number.isFinite(nLon) && Math.abs(nLat) <= 90 && Math.abs(nLon) <= 180;
+            };
+            const firstMappedPlace = (() => {
+                for (const day of (it.days || [])) {
+                    const items = [...(day.activities || []), ...(day.meals || [])];
+                    const place = items.find(item => isValidCoordinate(item.lat, item.lon));
+                    if (place) return place;
+                }
+                return null;
+            })();
+            const startLat = firstMappedPlace ? Number(firstMappedPlace.lat) : Number(it.lat || 20);
+            const startLon = firstMappedPlace ? Number(firstMappedPlace.lon) : Number(it.lon || 0);
+            const map = MapService.init('fullMap', startLat, startLon, firstMappedPlace ? 14 : 13);
+            const toolbar = document.getElementById('dayFilterGroup');
+            const dayColors = ['#3b82f6', '#8b5cf6', '#f59e0b', '#22c55e', '#ef4444', '#ec4899', '#06b6d4'];
+
+            const renderSidebar = (dayFilter) => {
+                const sidebar = document.getElementById('sidebarPlaces');
+                sidebar.innerHTML = '';
+                let visiblePlaces = 0;
+
+                (it.days || []).forEach(day => {
+                    if (dayFilter === 'all' || day.dayNumber === dayFilter) {
+                        const items = [...(day.activities || []), ...(day.meals || [])];
+                        items.forEach(item => {
+                            if (!isValidCoordinate(item.lat, item.lon)) return;
+                            visiblePlaces += 1;
+                            const label = item.category || item.type || 'Location';
+                            const note = item.time || item.cuisine || item.recommendation || '';
+                            const div = document.createElement('div');
+                            div.className = 'sidebar-place-item';
+                            div.innerHTML = `
+                                <div class="sidebar-place-top">
+                                    <span class="sidebar-day-chip">Day ${Number(day.dayNumber)}</span>
+                                    <span class="sidebar-place-type">${Utils.escapeHtml(label)}</span>
+                                </div>
+                                <h4>${Utils.escapeHtml(item.name || item.restaurant || 'Place')}</h4>
+                                ${note ? `<p>${Utils.escapeHtml(note)}</p>` : ''}
+                            `;
+                            div.addEventListener('click', () => {
+                                map.flyTo([item.lat, item.lon], 16, { duration: 1.5 });
+                            });
+                            sidebar.appendChild(div);
+                        });
+                    }
+                });
+
+                if (sidebarCount) {
+                    sidebarCount.textContent = `${visiblePlaces} ${visiblePlaces === 1 ? 'place' : 'places'}`;
+                }
+
+                if (sidebar.innerHTML === '') {
+                    sidebar.innerHTML = '<div class="sidebar-empty">No locations found for this selection.</div>';
+                }
+            };
+
+
+            const allBtn = document.createElement('button');
+            allBtn.className = 'day-tab active';
+            allBtn.textContent = 'All Days';
+            allBtn.addEventListener('click', () => {
+                toolbar.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+                allBtn.classList.add('active');
+                MapService.filterByDay('all');
+                MapService.clearRoutes();
+                MapService.fitToMarkers();
+                renderSidebar('all');
+            });
+            toolbar.appendChild(allBtn);
+
+            (it.days || []).forEach((day, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'day-tab';
+                btn.textContent = `Day ${day.dayNumber}`;
+                btn.style.borderLeft = `4px solid ${dayColors[idx % dayColors.length]}`;
+                btn.addEventListener('click', async () => {
+                    toolbar.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    MapService.filterByDay(day.dayNumber);
+                    MapService.clearRoutes();
+                    renderSidebar(day.dayNumber);
+
+                    const waypoints = [...(day.activities || []), ...(day.meals || [])]
+                        .filter(a => isValidCoordinate(a.lat, a.lon))
+                        .map(a => ({ lat: Number(a.lat), lon: Number(a.lon) }));
+                    if (waypoints.length >= 2) {
+                        const route = await MapService.getRoute(waypoints);
+                        if (route) {
+                            MapService.drawRoute(route, dayColors[idx % dayColors.length]);
+                            showDirections(route, day);
+                        }
+                    }
+                    MapService.fitToMarkers();
+                });
+                toolbar.appendChild(btn);
+
+                (day.activities || []).forEach(act => {
+                    if (isValidCoordinate(act.lat, act.lon)) {
+                        MapService.addMarker(Number(act.lat), Number(act.lon),
+                            `<strong>${Utils.escapeHtml(act.name)}</strong><br><small>${Utils.escapeHtml(act.time || '')}</small><br><a class="map-popup-link" href="https://www.google.com/maps/dir/?api=1&destination=${act.lat},${act.lon}" target="_blank" rel="noopener">Open in Google Maps</a>`,
+                            act.category, day.dayNumber
+                        );
+                    }
+                });
+                (day.meals || []).forEach(meal => {
+                    if (isValidCoordinate(meal.lat, meal.lon)) {
+                        MapService.addMarker(Number(meal.lat), Number(meal.lon),
+                            `<strong>${Utils.escapeHtml(meal.restaurant || meal.name || 'Meal')}</strong><br><small>${Utils.escapeHtml(meal.type || '')}</small><br><a class="map-popup-link" href="https://www.google.com/maps/dir/?api=1&destination=${meal.lat},${meal.lon}" target="_blank" rel="noopener">Open in Google Maps</a>`,
+                            'food', day.dayNumber
+                        );
+                    }
+                });
+            });
+
+            MapService.fitToMarkers();
+            renderSidebar('all');
+
+            const myLocationBtn = document.getElementById('myLocationBtn');
+            const locationLabel = myLocationBtn.querySelector('.map-btn-label');
+            const setLocationLabel = (label) => {
+                if (locationLabel) locationLabel.textContent = label;
+                else myLocationBtn.textContent = label;
+            };
+            let userMarker = null;
+            myLocationBtn.addEventListener('click', () => {
+                setLocationLabel('Locating...');
+                myLocationBtn.disabled = true;
+                if (!navigator.geolocation) {
+                    Utils.showToast('Geolocation is not supported by your browser', 'error');
+                    setLocationLabel('My Location');
+                    myLocationBtn.disabled = false;
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const { latitude, longitude } = position.coords;
+                        if (userMarker) {
+                            map.removeLayer(userMarker);
+                        }
+                        userMarker = L.circleMarker([latitude, longitude], {
+                            radius: 8,
+                            fillColor: "#3b82f6",
+                            color: "#ffffff",
+                            weight: 3,
+                            opacity: 1,
+                            fillOpacity: 1
+                        }).addTo(map);
+
+                        L.circle([latitude, longitude], {
+                            radius: 100,
+                            fillColor: "#3b82f6",
+                            color: "transparent",
+                            fillOpacity: 0.2
+                        }).addTo(map);
+
+                        map.flyTo([latitude, longitude], 14, { duration: 1.5 });
+                        setLocationLabel('My Location');
+                        myLocationBtn.disabled = false;
+                    },
+                    (error) => {
+                        console.error('Geolocation error:', error);
+                        Utils.showToast('Unable to retrieve your location', 'error');
+                        setLocationLabel('My Location');
+                        myLocationBtn.disabled = false;
+                    },
+                    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+                );
+            });
+
+            const toggleBtn = document.getElementById('toggleSidebarBtn');
+            const sidebarEl = document.getElementById('mapSidebar');
+            toggleBtn.addEventListener('click', () => {
+                const isCollapsed = sidebarEl.classList.toggle('collapsed');
+                toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+                toggleBtn.classList.toggle('is-muted', isCollapsed);
+
+                setTimeout(() => { map.invalidateSize(); }, 300);
+            });
+        }
+
+        function showDirections(route, day) {
+            const panel = document.getElementById('directionsPanel');
+            const content = document.getElementById('directionsContent');
+            const dist = (route.distance / 1000).toFixed(1);
+            const dur = Math.round(route.duration / 60);
+
+            let html = `<div class="route-summary"><div class="route-summary-value">${dist} km</div><div class="route-summary-label">Total distance | ~${dur} min driving</div></div>`;
+
+            const steps = route.legs?.flatMap(l => l.steps) || [];
+            steps.slice(0, 20).forEach((step, i) => {
+                html += `<div class="direction-step">
+                    <div class="direction-step-icon">${i + 1}</div>
+                    <div class="direction-step-info">
+                        ${Utils.escapeHtml(step.maneuver?.instruction || `Continue for ${(step.distance / 1000).toFixed(1)} km`)}
+                        <div class="direction-step-distance">${(step.distance / 1000).toFixed(1)} km | ${Math.round(step.duration / 60)} min</div>
+                    </div>
+                </div>`;
+            });
+
+            content.innerHTML = html;
+            panel.classList.add('open');
+        }
+    </script>
+</body>
+
+</html>

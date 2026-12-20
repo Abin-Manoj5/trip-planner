@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Activities — Trip Planner</title>
+    <meta name="description"
+        content="Discover nearby activity spots — swimming pools, hiking trails, yoga centres, gyms and more, with directions and map view.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="css/activities.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <nav class="navbar-ta">
+        <a href="index.html" class="logo-ta">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta">Weather</a>
+            <a href="saved.html" class="nav-link-ta">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7" />
+                    <path d="M17 2v4" />
+                    <path d="M19 4h-4" />
+                    <path d="M20 8v3" />
+                    <path d="M21.5 9.5h-3" />
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img class="nav-user-avatar" src="" alt="" style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <section class="act-hero" id="actHero">
+        <div class="act-hero-overlay"></div>
+        <div class="act-hero-content">
+            <h1 id="actHeroTitle">Explore Activities Near You</h1>
+            <p id="actHeroSub">Find and navigate to the best spots around you</p>
+            <div class="act-hero-search">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;opacity:0.5">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <div class="act-search-input-wrapper">
+                    <input id="actSearchInput" type="text" placeholder="Try: swimming, hiking, yoga…" autocomplete="off">
+                    <div id="actSearchSuggestions" class="act-suggestions"></div>
+                </div>
+                <button id="actSearchBtn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="act-location-bar">
+        <div class="act-loc-display" id="actLocDisplay">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#34e0a1" stroke-width="2.5">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+            </svg>
+            <span>Searching near: <strong id="actLocText">Detecting location…</strong></span>
+            <button class="act-loc-change-btn" id="actLocChangeBtn" title="Change location">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                Change
+            </button>
+        </div>
+        <div class="act-loc-edit" id="actLocEdit" style="display:none;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#34e0a1" stroke-width="2.5">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+            </svg>
+            <input id="actLocInput" type="text" placeholder="Type a city name…" autocomplete="off">
+            <button id="actLocSearchBtn">Go</button>
+            <button id="actLocCancelBtn" class="act-loc-cancel-btn">✕</button>
+        </div>
+    </div>
+
+    <div class="act-layout">
+        <div class="act-results-col">
+            <div class="act-results-header">
+                <h2>Nearby Spots</h2>
+                <span class="act-count-badge" id="actCount"></span>
+            </div>
+            <div id="actResults">
+                <div class="act-loading">
+                    <div class="act-loading-ring"></div>
+                    <p>Getting your location…</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="act-map-panel">
+            <div id="actMap"></div>
+        </div>
+    </div>
+
+    <footer class="footer-ta"
+        style="padding: 24px; text-align: center; border-top: 1px solid rgba(0, 44, 34, 0.1); margin: 0;">
+        <div class="copyright" style="font-size: 14px; color: #777;">
+            &copy; 2026 Trip Planner. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/image-service.js"></script>
+    <script src="js/activities.js"></script>
+</body>
+
+</html>

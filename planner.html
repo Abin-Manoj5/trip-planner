@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Trip — Trip Planner</title>
+    <meta name="description"
+        content="Enter your destination, dates, budget, and interests to get an AI-generated personalized travel itinerary.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="css/planner.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <nav class="navbar-ta">
+        <a href="index.html" class="logo-ta">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta">Weather</a>
+            <a href="saved.html" class="nav-link-ta">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7" />
+                    <path d="M17 2v4" />
+                    <path d="M19 4h-4" />
+                    <path d="M20 8v3" />
+                    <path d="M21.5 9.5h-3" />
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img class="nav-user-avatar" src="" alt="" style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <section class="planner-hero">
+            <div class="container">
+                <img src="images/flight.png" alt="AI Trip Planner" class="hero-title-img" style="margin-bottom: 16px;">
+                <p>Plan your dream trip with personalized itineraries.</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <form class="planner-form-container" id="plannerForm">
+                <div class="premium-search-bar">
+                    <div class="premium-search-col">
+                        <label class="premium-search-label">Travel Days</label>
+                        <div class="stepper-wrapper">
+                            <button type="button" class="stepper-btn"
+                                onclick="document.getElementById('numDays').stepDown()">−</button>
+                            <input type="number" class="stepper-input" id="numDays" min="1" max="14" value="1" required>
+                            <button type="button" class="stepper-btn"
+                                onclick="document.getElementById('numDays').stepUp()">+</button>
+                        </div>
+                    </div>
+                    <div class="premium-search-col autocomplete-wrapper">
+                        <label class="premium-search-label">Destination</label>
+                        <div style="position: relative; width: 100%;">
+                            <input type="text" class="premium-search-input" id="destinationInput"
+                                placeholder="Search for a city or country..." autocomplete="off" required>
+                            <svg class="premium-search-col-icon" viewBox="0 0 24 24" width="18" height="18"
+                                stroke="#9ca3af" stroke-width="2" fill="none"
+                                style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); bottom: auto;">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </div>
+                        <div class="autocomplete-results" id="autocompleteResults"></div>
+                    </div>
+                    <div class="premium-search-col">
+                        <label class="premium-search-label">Budget Level</label>
+                        <div class="custom-dropdown" id="budgetDropdown">
+                            <div class="custom-dropdown-selected" id="budgetSelected">Moderate (₹6,500-16,500/day)</div>
+                            <div class="custom-dropdown-options">
+                                <div class="custom-option" data-value="budget">Budget (₹2,500-6,500/day)</div>
+                                <div class="custom-option" data-value="moderate">Moderate (₹6,500-16,500/day)</div>
+                                <div class="custom-option" data-value="luxury">Luxury (₹16,500-41,500/day)</div>
+                            </div>
+                            <input type="hidden" id="budgetLevel" value="moderate">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-search-bar" style="margin-top: 16px;">
+                    <div class="premium-search-col">
+                        <label class="premium-search-label">Number of Travelers</label>
+                        <div class="stepper-wrapper">
+                            <button type="button" class="stepper-btn"
+                                onclick="document.getElementById('numTravelers').stepDown()">−</button>
+                            <input type="number" class="stepper-input" id="numTravelers" min="1" max="20" value="1"
+                                required>
+                            <button type="button" class="stepper-btn"
+                                onclick="document.getElementById('numTravelers').stepUp()">+</button>
+                        </div>
+                    </div>
+                    <div class="premium-search-col">
+                        <label class="premium-search-label">Start Date</label>
+                        <input type="date" class="premium-search-input" id="startDate">
+                    </div>
+                    <div class="premium-search-col" style="flex: 1;">
+                        <label class="premium-search-label">Special Requirements (optional)</label>
+                        <input type="text" class="premium-search-input" id="specialReqs"
+                            placeholder="E.g., wheelchair accessible, vegan...">
+                    </div>
+                </div>
+
+                <input type="hidden" id="destLat">
+                <input type="hidden" id="destLon">
+
+
+                <div class="generate-btn-wrapper" style="text-align: center;">
+                    <button type="submit" class="btn-generate-premium" id="generateBtn">
+                        Generate plan
+                    </button>
+                </div>
+            </form>
+
+            <section class="recent-plans glass-card">
+                <h2>Most Popular Travel Destinations</h2>
+                <div class="marquee-container">
+                    <div class="marquee-track">
+                        <div class="category-card marquee-item" data-dest="Manali" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1652501834567-937de29c4533?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFuYWxpJTJDJTIwaGltYWNoYWwlMjBwcmFkZXNofGVufDB8fDB8fHww" alt="Manali">
+                            <h3 style="font-size: 20px;">Manali</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Goa" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z29hfGVufDB8fDB8fHww" alt="Goa">
+                            <h3 style="font-size: 20px;">Goa</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Munnar" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1637066742971-726bee8d9f56?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TXVubmFyfGVufDB8fDB8fHww" alt="Munnar">
+                            <h3 style="font-size: 20px;">Munnar</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Leh-Ladakh" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1619837374214-f5b9eb80876d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TGVoLUxhZGFraHxlbnwwfHwwfHx8MA%3D%3D" alt="Leh-Ladakh">
+                            <h3 style="font-size: 20px;">Leh-Ladakh</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Jaipur" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8SmFpcHVyfGVufDB8fDB8fHww" alt="Jaipur">
+                            <h3 style="font-size: 20px;">Jaipur</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Ooty" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1707655315272-33a54a771068?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8T290eXxlbnwwfHwwfHx8MA%3D%3D" alt="Ooty">
+                            <h3 style="font-size: 20px;">Ooty</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Kashmir" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8S2FzaG1pcnxlbnwwfHwwfHx8MA%3D%3D" alt="Kashmir">
+                            <h3 style="font-size: 20px;">Kashmir</h3>
+                        </div>
+
+                        <div class="category-card marquee-item" data-dest="Manali" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1652501834567-937de29c4533?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFuYWxpJTJDJTIwaGltYWNoYWwlMjBwcmFkZXNofGVufDB8fDB8fHww" alt="Manali">
+                            <h3 style="font-size: 20px;">Manali</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Goa" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z29hfGVufDB8fDB8fHww" alt="Goa">
+                            <h3 style="font-size: 20px;">Goa</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Munnar" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1637066742971-726bee8d9f56?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TXVubmFyfGVufDB8fDB8fHww" alt="Munnar">
+                            <h3 style="font-size: 20px;">Munnar</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Leh-Ladakh" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1619837374214-f5b9eb80876d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TGVoLUxhZGFraHxlbnwwfHwwfHx8MA%3D%3D" alt="Leh-Ladakh">
+                            <h3 style="font-size: 20px;">Leh-Ladakh</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Jaipur" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8SmFpcHVyfGVufDB8fDB8fHww" alt="Jaipur">
+                            <h3 style="font-size: 20px;">Jaipur</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Ooty" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1707655315272-33a54a771068?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8T290eXxlbnwwfHwwfHx8MA%3D%3D" alt="Ooty">
+                            <h3 style="font-size: 20px;">Ooty</h3>
+                        </div>
+                        <div class="category-card marquee-item" data-dest="Kashmir" onclick="selectDestination(this)" role="button" tabindex="0">
+                            <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8S2FzaG1pcnxlbnwwfHwwfHx8MA%3D%3D" alt="Kashmir">
+                            <h3 style="font-size: 20px;">Kashmir</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <div id="loadingOverlay"
+        style="display:none; position:fixed; inset:0; z-index:9999; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); background:rgba(255,255,255,0.5); align-items:center; justify-content:center; flex-direction:column;">
+        <div style="display:flex; flex-direction:column; align-items:center; animation:fadeInUp 0.4s ease;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"
+                style="width:120px;height:120px;margin-bottom:16px;">
+                <linearGradient id="a7">
+                    <stop offset="0" stop-color="#34e0a1" stop-opacity="0"></stop>
+                    <stop offset="1" stop-color="#34e0a1"></stop>
+                </linearGradient>
+                <circle fill="none" stroke="url(#a7)" stroke-width="18" stroke-linecap="round"
+                    stroke-dasharray="0 44 0 44 0 44 0 44 0 360" cx="100" cy="100" r="70" transform-origin="center">
+                    <animateTransform type="rotate" attributeName="transform" calcMode="discrete" dur="2"
+                        values="360;324;288;252;216;180;144;108;72;36" repeatCount="indefinite"></animateTransform>
+                </circle>
+            </svg>
+
+            <h2 id="loadingTitle"
+                style="color:#002c22; font-size:24px; font-weight:700; margin:0 0 8px; text-align:center; letter-spacing:-0.3px;">
+                Preparing Your Journey</h2>
+            <p id="loadingSubtext" style="color:#4b5563; font-size:16px; margin:0; text-align:center; line-height:1.5;">
+                Connecting to our intelligence engine...</p>
+        </div>
+    </div>
+
+    <footer class="footer-ta"
+        style="padding: 24px; text-align: center; border-top: 1px solid rgba(0, 44, 34, 0.1); margin: 0;">
+        <div class="copyright" style="font-size: 14px; color: #777;">
+            &copy; 2026 Trip Planner. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/geocoding.js"></script>
+    <script src="js/weather-service.js"></script>
+    <script src="js/image-service.js"></script>
+    <script src="js/ai-engine.js"></script>
+    <script src="js/trip-enrichment.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.10/dist/dotlottie-wc.js" type="module"></script>
+    <script src="js/planner.js"></script>
+</body>
+
+</html>

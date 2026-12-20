@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast — Trip Planner</title>
+    <meta name="description"
+        content="Check real-time weather and 5-day forecasts for your travel destination with smart packing suggestions.">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/ai-chat.css">
+    <link rel="stylesheet" href="css/weather.css">
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <nav class="navbar-ta">
+        <a href="index.html" class="logo-ta">
+            <img src="images/favicon.png" alt="Trip Planner" width="32" height="32" style="border-radius: 6px;">
+            Trip Planner
+        </a>
+        <div class="nav-center-ta">
+            <a href="index.html" class="nav-link-ta">Home</a>
+            <a href="planner.html" class="nav-link-ta">Plan a trip</a>
+            <a href="weather.html" class="nav-link-ta active">Weather</a>
+            <a href="saved.html" class="nav-link-ta">My Trips</a>
+        </div>
+        <div class="nav-right-ta">
+            <a href="#ask-ai" class="btn-ai" data-ai-chat-open aria-label="Open Ask AI travel chat">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h7" />
+                    <path d="M17 2v4" />
+                    <path d="M19 4h-4" />
+                    <path d="M20 8v3" />
+                    <path d="M21.5 9.5h-3" />
+                </svg>
+                Ask AI
+            </a>
+            <span class="nav-user-chip" style="display:none;"><span class="nav-user-initial"></span><img
+                    class="nav-user-avatar" src="" alt=""
+                    style="display:none;width:24px;height:24px;border-radius:50%;object-fit:cover;"><span
+                    class="nav-user-email"></span></span>
+            <a href="#" class="btn-signin">Sign In</a>
+        </div>
+    </nav>
+
+    <div class="page-content">
+        <section class="weather-hero">
+            <div class="container">
+                <h1 class="weather-title">
+                    <img src="images/weather.png" alt="Weather Forecast">
+                </h1>
+                <p class="weather-subtitle">Check the weather at your travel destination</p>
+                <div class="weather-search">
+                    <div class="weather-search-input">
+                        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none"
+                            stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" class="form-input" id="weatherSearchInput" placeholder="Enter city name...">
+                    </div>
+                    <button class="btn-search" id="weatherSearchBtn">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="container weather-results" id="weatherContent">
+            <div class="weather-empty">
+                <div class="weather-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 96 96" width="96" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="18" width="68" height="58" rx="16" fill="#eefaf5" />
+                        <path d="M25 50c2.6-10.8 12.5-18.8 24.2-18.8 9.3 0 17.4 5 21.7 12.5"
+                            stroke="#006b55" stroke-width="4" stroke-linecap="round" />
+                        <path d="M28 57h40" stroke="#34e0a1" stroke-width="4" stroke-linecap="round" />
+                        <path d="M36 65h24" stroke="#34e0a1" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="32" cy="33" r="7" fill="#ffd166" />
+                        <path d="M70 23v8M70 45v8M55 38h8M77 38h8" stroke="#10231f" stroke-width="3"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+                <h2>Ready for the forecast?</h2>
+                <p>Enter a destination above to check live weather, the 5-day outlook, and packing ideas.</p>
+                <div class="weather-empty-actions">
+                    <button type="button" class="btn btn-primary" onclick="document.getElementById('weatherSearchInput').focus()">Search destination</button>
+                    <a href="planner.html" class="btn btn-secondary">Plan a trip</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-ta"
+        style="padding: 24px; text-align: center; border-top: 1px solid rgba(0, 44, 34, 0.1); margin: 0;">
+        <div class="copyright" style="font-size: 14px; color: #777;">
+            &copy; 2026 Trip Planner. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="js/firebase-init.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/ai-chat.js"></script>
+    <script src="js/geocoding.js"></script>
+    <script src="js/weather-service.js"></script>
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('lat') && params.get('lon')) {
+            loadWeather(parseFloat(params.get('lat')), parseFloat(params.get('lon')), params.get('dest') || '');
+        }
+
+        document.getElementById('weatherSearchBtn').addEventListener('click', searchWeather);
+        document.getElementById('weatherSearchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchWeather();
+        });
+
+        async function searchWeather() {
+            const query = document.getElementById('weatherSearchInput').value.trim();
+            if (!query) { Utils.showToast('Please enter a city name', 'warning'); return; }
+
+            const places = await GeocodingService.search(query);
+            if (places.length === 0) { Utils.showToast('City not found', 'error'); return; }
+
+            const place = places[0];
+            document.getElementById('weatherSearchInput').value = `${place.shortName}, ${place.country}`;
+            loadWeather(place.lat, place.lon, place.shortName);
+        }
+
+        async function loadWeather(lat, lon, cityName) {
+            const container = document.getElementById('weatherContent');
+            container.innerHTML = '<div style="text-align:center; padding:3rem;"><div class="spinner" style="margin:0 auto;"></div><p style="margin-top:1rem; color:var(--text-secondary);">Loading weather data...</p></div>';
+
+            try {
+                const [current, forecast] = await Promise.all([
+                    WeatherService.getCurrentWeather(lat, lon),
+                    WeatherService.getForecast(lat, lon)
+                ]);
+
+                const packing = WeatherService.getPackingSuggestions(forecast);
+
+                container.innerHTML = `
+                    <div class="current-weather glass-card">
+                        <div class="weather-city">📍 ${Utils.escapeHtml(current.cityName || cityName)}</div>
+                        <div class="weather-icon"><img src="${current.iconUrl}" alt="${current.description}"></div>
+                        <div class="weather-temp">${current.temp}°C</div>
+                        <div class="weather-desc">${current.description}</div>
+                        <div style="color:var(--text-muted); font-size:0.85rem; margin-top:0.5rem;">Feels like ${current.feelsLike}°C</div>
+
+                        <div class="weather-details">
+                            <div class="weather-detail">
+                                <div class="weather-detail-icon">💧</div>
+                                <div class="weather-detail-value">${current.humidity}%</div>
+                                <div class="weather-detail-label">Humidity</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-icon">💨</div>
+                                <div class="weather-detail-value">${current.windSpeed} m/s</div>
+                                <div class="weather-detail-label">Wind</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-icon">👁️</div>
+                                <div class="weather-detail-value">${(current.visibility / 1000).toFixed(1)} km</div>
+                                <div class="weather-detail-label">Visibility</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-icon">🌡️</div>
+                                <div class="weather-detail-value">${current.pressure} hPa</div>
+                                <div class="weather-detail-label">Pressure</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-icon">🌅</div>
+                                <div class="weather-detail-value">${current.sunrise}</div>
+                                <div class="weather-detail-label">Sunrise</div>
+                            </div>
+                            <div class="weather-detail">
+                                <div class="weather-detail-icon">🌇</div>
+                                <div class="weather-detail-value">${current.sunset}</div>
+                                <div class="weather-detail-label">Sunset</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="forecast-section">
+                        <h2>📅 5-Day Forecast</h2>
+                        <div class="forecast-grid">
+                            ${forecast.map(day => `
+                                <div class="forecast-card glass-card">
+                                    <div class="forecast-date">${Utils.formatDate(day.date)}</div>
+                                    <div class="weather-icon"><img src="${day.iconUrl}" alt="${day.description}"></div>
+                                    <div class="forecast-temps">
+                                        <span class="forecast-high">${day.tempMax}°</span>
+                                        <span class="forecast-low">${day.tempMin}°</span>
+                                    </div>
+                                    <div class="forecast-desc">${day.description}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="packing-section">
+                        <h2>🧳 Packing Suggestions</h2>
+                        <div class="packing-grid">
+                            ${packing.map(item => `<div class="packing-item glass-card">${item}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                container.innerHTML = `<div style="text-align:center; padding:3rem;"><p style="font-size:2rem;">⚠️</p><p style="color:var(--text-secondary); margin-top:0.5rem;">${err.message.includes('401') ? 'Please set your OpenWeatherMap API key in js/config.js' : 'Failed to load weather data. Please try again.'}</p></div>`;
+            }
+        }
+    </script>
+</body>
+
+</html>
